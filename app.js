@@ -286,8 +286,9 @@ const QUESTIONS = [
   {
     id: "45",
     cat: "engine",
-    q: "Czy sprzęgło było wymieniane? Przy jakim przebiegu i czy zostały faktury?",
-    hint: "Przy manualu i ~182 tys. km sprzęgło często jest na drugiej połowie życia albo już po wymianie. Brak papieru = liczyć koszt wymiany w negocjacji.",
+    q: "Proszę pokazać fakturę / rachunek na wymianę sprzęgła z wysprzęglikiem — data, przebieg, warsztat i VIN.",
+    hint: "Sprzedający mówił, że ma udokumentowane, nowo wymienione sprzęgło z wysprzęglikiem. Bez papieru w ręku to tylko hasło. Sprawdź: data niedawna, przebieg zbliżony do licznika, ten sam VIN, komplet: tarcza/docisk/łożysko (wysprzęglik). Zdjęcie faktury zapisz w telefonie.",
+    ad: "Deklaracja sprzedającego: udokumentowane, nowo wymienione sprzęgło z wysprzęglikiem."
   },
   {
     id: "46",
