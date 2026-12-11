@@ -751,14 +751,10 @@ function updateProgress() {
   const total = QUESTIONS.length;
   const left = total - judged;
   const pct = Math.round((judged / total) * 100);
-  const label = document.getElementById("progress-label");
-  const bar = document.getElementById("progress-bar");
-  label.textContent = judged + " / " + total + " pytań ruszone · " + stops + " flag · " + warns + " uwag";
-  bar.style.width = pct + "%";
   const topLabel = document.getElementById("top-progress-label");
   const topBar = document.getElementById("top-progress-bar");
   if (topLabel) {
-    topLabel.innerHTML = "<strong>" + judged + "</strong> / " + total + " odpowiedzi · pozostało <strong>" + left + "</strong>";
+    topLabel.innerHTML = "<strong>" + judged + "</strong>/" + total + " · zostało <strong>" + left + "</strong>";
   }
   if (topBar) topBar.style.width = pct + "%";
   const spotDone = document.querySelectorAll("[data-spot]:checked").length;
@@ -769,64 +765,18 @@ function updateProgress() {
   const planAll = document.querySelectorAll("[data-plan]").length;
   const planLabel = document.getElementById("plan-count");
   if (planLabel) planLabel.textContent = "Postęp planu: " + planDone + " / " + planAll + " punktów odhaczone.";
-
-  const verdict = document.getElementById("live-verdict");
-  if (!verdict) return;
-  if (stops > 0) {
-    verdict.textContent = "Masz czerwoną flagę. Dziś nie dajesz zadatku i nie podpisujesz umowy.";
-    verdict.dataset.tone = "stop";
-  } else if (judged < 12) {
-    verdict.textContent = "Jeszcze za wcześnie na decyzję. Zostały pytania o zimny start, olej i skrzynię.";
-    verdict.dataset.tone = "warn";
-  } else if (warns > 0 && !state.decision) {
-    verdict.textContent = "Są uwagi. Jedź na diagnostykę albo zbijkę cenę o konkretną naprawę. Nie deklaruj zakupu na parkingu.";
-    verdict.dataset.tone = "warn";
-  } else if (state.decision === "walk") {
-    verdict.textContent = "Decyzja zapisana: odchodzisz. Nie dawaj się zawrócić „innym chętnym”.";
-    verdict.dataset.tone = "stop";
-  } else if (state.decision === "talk") {
-    verdict.textContent = "Decyzja zapisana: rozmawiasz o cenie po diagnostyce, bez umowy dzisiaj.";
-    verdict.dataset.tone = "warn";
-  } else if (state.decision === "buy" && stops === 0 && judged >= 30) {
-    verdict.textContent = "Lista jest domknięta i nie ma czerwonej flagi. I tak płać dopiero po raporcie z Twojej stacji.";
-    verdict.dataset.tone = "ok";
-  } else if (oks >= 20 && stops === 0) {
-    verdict.textContent = "Dużo odpowiedzi jest na tak. Zostaje kanał, komputer i zimny start, jeśli jeszcze go nie nagrałeś.";
-    verdict.dataset.tone = "ok";
-  } else {
-    verdict.textContent = "Zbieraj odpowiedzi. Kupno dopiero, gdy zimny start, miernik i skrzynia są opisane.";
-    verdict.dataset.tone = "warn";
-  }
 }
 
 function applyFilter() {
   const active = document.querySelector(".chip.active");
   const cat = active ? active.dataset.cat : "all";
-  const query = document.getElementById("search").value.trim().toLowerCase();
-  const onlyOpen = document.getElementById("only-open").checked;
+  const search = document.getElementById("search");
+  const query = search ? search.value.trim().toLowerCase() : "";
   document.querySelectorAll(".q").forEach((card) => {
-    const entry = answerOf(card.dataset.id);
-    const status = statusOf(entry);
     const matchesCat = cat === "all" || card.dataset.cat === cat;
     const matchesQuery = !query || card.dataset.hay.includes(query);
-    const matchesOpen = !onlyOpen || (!status && !(entry.text || "").trim() && !audioFlags.has(card.dataset.id));
-    card.hidden = !(matchesCat && matchesQuery && matchesOpen);
+    card.hidden = !(matchesCat && matchesQuery);
   });
-}
-
-function nextOpen() {
-  const cards = [...document.querySelectorAll(".q")].filter((card) => !card.hidden);
-  const next = cards.find((card) => {
-    const entry = answerOf(card.dataset.id);
-    return !statusOf(entry) && !(entry.text || "").trim() && !audioFlags.has(card.dataset.id);
-  });
-  if (!next) {
-    alert("W tym widoku nie ma już pustych pytań.");
-    return;
-  }
-  next.scrollIntoView({ behavior: "smooth", block: "start" });
-  const area = next.querySelector("textarea");
-  if (area) area.focus({ preventScroll: true });
 }
 
 function exportNotes() {
@@ -907,9 +857,8 @@ function setupChrome() {
       applyFilter();
     });
   });
-  document.getElementById("search").addEventListener("input", applyFilter);
-  document.getElementById("only-open").addEventListener("change", applyFilter);
-  document.getElementById("next-open").addEventListener("click", nextOpen);
+  const search = document.getElementById("search");
+  if (search) search.addEventListener("input", applyFilter);
   document.getElementById("export-notes").addEventListener("click", exportNotes);
   document.getElementById("reset-all").addEventListener("click", resetAll);
   document.body.classList.toggle("big", !!state.big);
