@@ -256,6 +256,58 @@ const QUESTIONS = [
     cat: "cabin",
     q: "Dlaczego sprzedaje Pan to auto właśnie teraz?",
     hint: "Słuchaj konkretu: drugie auto, zmiana na coś większego, wyjazd. Unik i presja „jutro biorą je inni” to punkt z poradnika. Drugiej osobie powtórz potem tę historię i porównajcie wersje.",
+  },
+  {
+    id: "41",
+    cat: "formal",
+    q: "Czy kupował Pan to auto bezpośrednio od właściciela wpisanego w dowód, czy przez pośredników? Ile umów jest w komplecie?",
+    hint: "Z listy do handlarza: im dłuższy łańcuszek umów, tym większe ryzyko błędu w VIN i blokady rejestracji. Jeśli nie jest w dowodzie, dopytaj, czy poprzedni sprzedawca był właścicielem z dowodu.",
+    ad: "Ogłoszenie: osoba prywatna, drugi właściciel — i tak sprawdź papiery."
+  },
+  {
+    id: "42",
+    cat: "formal",
+    q: "Czy auto brało udział w kolizji albo szkodzie, nawet drobnej parkingowej?",
+    hint: "Nie pytaj tylko „czy było malowane”. Pytanie o szkodę zmusza do odpowiedzi tak/nie. Potem porównaj z miernikiem i szczelinami.",
+    ad: "W filtrze Otomoto: bezwypadkowy — tak. To deklaracja, nie wyrok."
+  },
+  {
+    id: "43",
+    cat: "formal",
+    q: "Czy mogę dostać numer rejestracyjny albo VIN przed wizytą, żebym sprawdził historię?",
+    hint: "CEPiK / raport historii przed wyjazdem oszczędza drogę. Odmowa albo zwlekanie przy „zadbany drugi właściciel” jest sygnałem.",
+  },
+  {
+    id: "44",
+    cat: "formal",
+    q: "Czy przed moim przyjazdem auto postoi kilka godzin nieodpalane, żebym zobaczył zimny start?",
+    hint: "Ustal to już w rozmowie, nie na parkingu przy ciepłej masce. Bez zimnego startu nie ocenisz łańcucha przy 181 tys. km.",
+  },
+  {
+    id: "45",
+    cat: "engine",
+    q: "Czy sprzęgło było wymieniane? Przy jakim przebiegu i czy zostały faktury?",
+    hint: "Przy manualu i ~182 tys. km sprzęgło często jest na drugiej połowie życia albo już po wymianie. Brak papieru = liczyć koszt wymiany w negocjacji.",
+  },
+  {
+    id: "46",
+    cat: "drive",
+    q: "Czy olej w manualnej skrzyni był kiedykolwiek wymieniany?",
+    hint: "Producent często mówi „dożywotni”. W praktyce przy M32 wymiana co 60–80 tys. km wydłuża życie łożysk. „Nigdy” przy tym przebiegu zapisujesz jako uwagę.",
+  },
+  {
+    id: "47",
+    cat: "cabin",
+    q: "Czy jest drugi komplet opon? Jaki bieżnik i rok produkcji (DOT) mają lato oraz zima?",
+    hint: "Na boku opony cztery cyfry DOT: tydzień i rok. Stare albo łyse opony 17″ to gotowy argument do ceny.",
+    ad: "Ogłoszenie: komplet opon zimowych."
+  },
+  {
+    id: "48",
+    cat: "formal",
+    q: "Czy auto było flotowe, służbowe, w leasingu firmowym albo intensywnie jeździło w mieście na krótkich dystansach?",
+    hint: "Krótkie trasy i miasto szkodzą turbosprężarce i odmie bardziej niż trasa. Dopytaj o styl użytkowania poprzedniego właściciela.",
+    ad: "Ogłoszenie: polski salon, drugi właściciel — dopytaj, jak jeździł pierwszy."
   }
 ];
 
