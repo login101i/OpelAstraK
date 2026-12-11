@@ -59,16 +59,7 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .top-row, .nav { display: flex; align-items: center; gap: 10px; }
-    .top-row { justify-content: space-between; padding: 12px 0 8px; }
-    .brand {
-      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      font-size: 1.05rem;
-    }
-    .brand span { color: var(--primary); }
-    .top-right { display: flex; align-items: center; gap: 8px; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .version {
       color: var(--muted);
       font-size: 0.85rem;
@@ -80,16 +71,27 @@
       background: var(--surface);
       white-space: nowrap;
     }
-    #big-type {
-      min-height: 40px;
-      padding: 8px 12px;
-      font-size: 0.92rem;
+    #dev-toggle {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
     }
-    .top-progress { padding: 0 0 10px; }
+    body.dev-on #dev-toggle {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+    body:not(.dev-on) .dev-only { display: none !important; }
+    .top-progress { padding: 12px 0 10px; }
     .top-progress-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       margin-bottom: 8px;
       color: var(--muted);
@@ -105,26 +107,25 @@
       transition: width 0.2s ease;
       border-radius: 99px;
     }
-    .nav { flex-wrap: wrap; padding-bottom: 12px; gap: 8px; }
-    .nav a {
+    .dev-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 0 12px;
+    }
+    .dev-nav a {
       color: var(--muted);
       text-decoration: none;
-      border: 1px solid transparent;
+      border: 1px solid var(--line);
       border-radius: 999px;
       padding: 10px 16px;
       white-space: nowrap;
-      background: transparent;
-      font-size: 0.98rem;
+      background: var(--surface);
+      font-size: 0.95rem;
       font-weight: 500;
       min-height: var(--touch);
       display: inline-flex;
       align-items: center;
-    }
-    .nav a:hover { background: var(--surface-2); color: var(--text); }
-    .nav a.primary-nav {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: transparent;
     }
     button, .ghost {
       font: inherit;
@@ -252,7 +253,7 @@
       gap: 12px;
       margin: 16px 0 18px;
       position: sticky;
-      top: 148px;
+      top: 78px;
       z-index: 3;
       background: rgba(248, 249, 250, 0.96);
       backdrop-filter: blur(8px);
@@ -273,7 +274,7 @@
       border-color: transparent;
       font-weight: 700;
     }
-    .q, textarea { scroll-margin-top: 220px; scroll-margin-bottom: 170px; }
+    .q, textarea { scroll-margin-top: 120px; scroll-margin-bottom: 280px; }
     .q + .q { margin-top: 14px; }
     .q[data-status="ok"] { box-shadow: var(--shadow), inset 5px 0 0 #34a853; }
     .q[data-status="warn"] { box-shadow: var(--shadow), inset 5px 0 0 #fbbc04; }
@@ -505,33 +506,32 @@
       .q { padding: 22px; }
       .q h3 { font-size: 1.35rem; }
       .check-list label, .chk { padding: 16px 18px; font-size: 1.02rem; }
-      .toolbar { top: 156px; }
+      .toolbar { top: 84px; }
     }
     @media (max-width: 420px) {
-      .brand { font-size: 0.92rem; }
-      #big-type { padding: 6px 8px; }
       .checks { grid-template-columns: 1fr; }
+      .top-progress-meta { font-size: 0.88rem; }
     }
+    body.kb-open {
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+    body.kb-open .dock { display: none; }
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="wrap top-row">
-      <div class="brand">ASTRA <span>K</span> · LISTA</div>
-      <div class="top-right">
-        <button type="button" id="big-type">Duża czcionka</button>
-        <span class="version" title="Wersja strony">v 1.4</span>
-      </div>
-    </div>
     <div class="wrap top-progress" aria-live="polite">
       <div class="top-progress-meta">
-        <span id="top-progress-label"><strong>0</strong> / 40 odpowiedzi</span>
-        <span id="top-progress-left">pozostało <strong>40</strong></span>
+        <span id="top-progress-label"><strong>0</strong> / 40 odpowiedzi · pozostało <strong>40</strong></span>
+        <div class="top-right">
+          <button type="button" id="dev-toggle" title="Pokaż plan, oględziny i ogłoszenie">dev</button>
+          <span class="version" title="Wersja strony">v 1.5</span>
+        </div>
       </div>
       <div class="progress" aria-hidden="true"><span id="top-progress-bar"></span></div>
     </div>
-    <nav class="wrap nav">
-      <a href="#pytania" class="primary-nav">40 pytań</a>
+    <nav class="wrap dev-nav dev-only">
+      <a href="#pytania">Pytania</a>
       <a href="#plan">Plan 90–120 min</a>
       <a href="#miejscu">Na miejscu</a>
       <a href="#oferta">Ogłoszenie</a>
@@ -541,16 +541,6 @@
 
   <main class="wrap">
     <section id="pytania">
-      <p class="tag">Od razu do pytań · tablet</p>
-      <h1>40 pytań do Marcina</h1>
-      <p class="lede">Czytasz pytanie na głos. Odpowiedź wpisujesz, nagrywasz albo odhaczasz. Podpowiedź jest zwinięta, żeby przy aucie było widać samo pytanie.</p>
-      <p class="intro-mini">
-        <span>Astra K kombi · 150 KM · 181 576 km · 32 000 zł</span>
-        <a href="https://www.otomoto.pl/osobowe/oferta/opel-astra-ID6IizHh.html">Otomoto</a>
-        <a href="#plan">Plan oględzin i trasa</a>
-        <a href="#oferta">Szybka ocena oferty</a>
-        <a href="#miejscu">Zimny start i miernik</a>
-      </p>
       <div class="toolbar">
         <div class="chips">
           <button type="button" class="chip active" data-cat="all">Wszystkie</button>
@@ -560,13 +550,13 @@
           <button type="button" class="chip" data-cat="drive">Skrzynia</button>
           <button type="button" class="chip" data-cat="cabin">Wnętrze</button>
         </div>
-        <input id="search" type="search" placeholder="Szukaj w pytaniach" autocomplete="off">
+        <input id="search" type="search" placeholder="Szukaj" autocomplete="off">
         <label class="chk"><input type="checkbox" id="only-open"> Tylko jeszcze puste</label>
       </div>
       <div id="questions"></div>
     </section>
 
-    <section id="plan">
+    <section id="plan" class="dev-only">
       <p class="tag">Bielicowa · Naramowice · do pokazania sprzedawcy</p>
       <h1>Plan oględzin — ok. 90–120 minut</h1>
       <p class="lede">To jest gotowy scenariusz, który możesz odczytać Marcinowi na początku. Dzięki temu wie, że nie „przeglądasz 5 minut”, tylko robisz pełny test. Poniżej etapy w kolejności, z czasem i checklistą.</p>
@@ -715,7 +705,7 @@
       </article>
     </section>
 
-    <section id="miejscu">
+    <section id="miejscu" class="dev-only">
       <h2>Na miejscu, zanim pogadasz o cenie</h2>
       <article class="card cold">
         <h3>Najpierw zimny start</h3>
@@ -765,7 +755,7 @@
       </div>
     </section>
 
-    <section id="oferta">
+    <section id="oferta" class="dev-only">
       <p class="tag">Opel Astra K Sports Tourer · Dynamic · 2018</p>
       <h1>Moc i miejsce się zgadzają. Ta sztuka jeszcze nie jest sprawdzona.</h1>
       <p class="lede">150 KM w kombi to dokładnie „trochę mocy” i sporo bagażnika. Przy 181&nbsp;576 km ogłoszenie nie dowodzi, że silnik, łańcuch i skrzynia są zdrowe. Na parkingu pytasz, zapisujesz albo nagrywasz. Pieniądze dopiero po Twojej stacji diagnostycznej.</p>
@@ -836,7 +826,7 @@
       </div>
     </section>
 
-    <section id="decyzja">
+    <section id="decyzja" class="dev-only">
       <h2>Decyzja, zanim wyjmiesz portfel</h2>
       <label class="field-label" for="price-max">Moja granica ceny, zł</label>
       <input id="price-max" inputmode="numeric" placeholder="np. 29000">
@@ -869,7 +859,6 @@
       <div class="dock-row">
         <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
         <button type="button" id="next-open">Następne puste</button>
-        <button type="button" id="jump-questions">Pytania</button>
       </div>
       <p id="progress-label"></p>
     </div>

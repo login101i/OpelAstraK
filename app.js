@@ -278,7 +278,8 @@ function loadState() {
     decision: "",
     decisionNote: "",
     priceMax: "",
-    big: false
+    big: false,
+    dev: false
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -556,15 +557,7 @@ function renderQuestions() {
         <label class="chk warn"><input type="checkbox" data-k="warn"> Uwaga</label>
         <label class="chk stop"><input type="checkbox" data-k="stop"> Czerwona flaga</label>
       </div>
-      <label class="field-label" for="ans-${item.id}">Odpowiedź sprzedawcy</label>
-      <textarea id="ans-${item.id}" rows="3" placeholder="Co powiedział, własnymi słowami"></textarea>
-      <div class="rec" data-rec="${item.id}" data-mode="idle">
-        <button type="button" data-act="rec">Nagraj odpowiedź</button>
-        <button type="button" data-act="stop">Stop</button>
-        <button type="button" data-act="del">Usuń nagranie</button>
-        <span class="rec-time"></span>
-      </div>
-      <div class="player" data-player="${item.id}"></div>
+      <textarea id="ans-${item.id}" rows="3" placeholder="" inputmode="text" enterkeyhint="done"></textarea>
     `;
     card.querySelector('[data-k="asked"]').checked = !!entry.asked;
     card.querySelector('[data-k="ok"]').checked = !!entry.ok;
@@ -584,10 +577,41 @@ function renderQuestions() {
   root.addEventListener("change", onQuestionChange);
   root.addEventListener("input", onQuestionInput);
   root.addEventListener("focusin", (event) => {
-    if (event.target.tagName === "TEXTAREA") {
-      event.target.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
+    if (event.target.tagName === "TEXTAREA") keepFieldAboveKeyboard(event.target);
   });
+}
+
+let kbField = null;
+let kbTimer = null;
+
+function visibleBottom() {
+  const vv = window.visualViewport;
+  if (vv) return vv.offsetTop + vv.height;
+  return window.innerHeight;
+}
+
+function keepFieldAboveKeyboard(field) {
+  kbField = field;
+  document.body.classList.add("kb-open");
+  const bump = () => {
+    if (!kbField) return;
+    const card = kbField.closest(".q") || kbField;
+    const rect = kbField.getBoundingClientRect();
+    const topLimit = 90;
+    const bottomLimit = visibleBottom() - 28;
+    if (rect.bottom > bottomLimit) {
+      window.scrollBy({ top: rect.bottom - bottomLimit + 24, left: 0, behavior: "smooth" });
+    } else if (rect.top < topLimit) {
+      window.scrollBy({ top: rect.top - topLimit - 12, left: 0, behavior: "smooth" });
+    } else if (card) {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < topLimit) window.scrollBy({ top: cardTop - topLimit - 8, left: 0, behavior: "smooth" });
+    }
+  };
+  clearTimeout(kbTimer);
+  requestAnimationFrame(bump);
+  kbTimer = setTimeout(bump, 280);
+  setTimeout(bump, 560);
 }
 
 function onQuestionChange(event) {
@@ -718,10 +742,10 @@ function updateProgress() {
   label.textContent = judged + " / " + total + " pytań ruszone · " + stops + " flag · " + warns + " uwag";
   bar.style.width = pct + "%";
   const topLabel = document.getElementById("top-progress-label");
-  const topLeft = document.getElementById("top-progress-left");
   const topBar = document.getElementById("top-progress-bar");
-  if (topLabel) topLabel.innerHTML = "<strong>" + judged + "</strong> / " + total + " odpowiedzi";
-  if (topLeft) topLeft.innerHTML = "pozostało <strong>" + left + "</strong>";
+  if (topLabel) {
+    topLabel.innerHTML = "<strong>" + judged + "</strong> / " + total + " odpowiedzi · pozostało <strong>" + left + "</strong>";
+  }
   if (topBar) topBar.style.width = pct + "%";
   const spotDone = document.querySelectorAll("[data-spot]:checked").length;
   const spotAll = document.querySelectorAll("[data-spot]").length;
@@ -866,16 +890,43 @@ function setupChrome() {
   document.getElementById("next-open").addEventListener("click", nextOpen);
   document.getElementById("export-notes").addEventListener("click", exportNotes);
   document.getElementById("reset-all").addEventListener("click", resetAll);
-  document.getElementById("big-type").addEventListener("click", () => {
-    state.big = !state.big;
-    document.body.classList.toggle("big", state.big);
-    save();
-  });
   document.body.classList.toggle("big", !!state.big);
-  document.getElementById("jump-questions").addEventListener("click", () => {
-    document.getElementById("pytania").scrollIntoView({ behavior: "smooth" });
-  });
   document.body.addEventListener("click", onQuestionClick);
+
+  const devToggle = document.getElementById("dev-toggle");
+  if (devToggle) {
+    if (state.dev) document.body.classList.add("dev-on");
+    devToggle.addEventListener("click", () => {
+      state.dev = !state.dev;
+      document.body.classList.toggle("dev-on", !!state.dev);
+      save();
+      if (state.dev) {
+        const plan = document.getElementById("plan");
+        if (plan) plan.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
+
+  const onViewport = () => {
+    if (kbField && document.activeElement === kbField) keepFieldAboveKeyboard(kbField);
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", onViewport);
+    window.visualViewport.addEventListener("scroll", onViewport);
+  }
+  document.addEventListener("focusout", (event) => {
+    if (event.target && event.target.tagName === "TEXTAREA") {
+      setTimeout(() => {
+        if (!document.activeElement || document.activeElement.tagName !== "TEXTAREA") {
+          kbField = null;
+          document.body.classList.remove("kb-open");
+        }
+      }, 80);
+    }
+  });
+
   if (!location.hash || location.hash === "#") {
     requestAnimationFrame(() => window.scrollTo(0, 0));
   }
