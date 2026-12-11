@@ -1,0 +1,13 @@
+# Statyczna strona — w Netlify przeciągnij cały folder (Deploy manually).
+# Build command zostaw pusty.
+
+[build]
+  publish = "."
+  command = "true"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
