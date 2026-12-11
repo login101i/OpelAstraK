@@ -273,6 +273,7 @@ function loadState() {
     answers: {},
     watches: {},
     spot: {},
+    plan: {},
     paint: {},
     decision: "",
     decisionNote: "",
@@ -725,7 +726,11 @@ function updateProgress() {
   const spotDone = document.querySelectorAll("[data-spot]:checked").length;
   const spotAll = document.querySelectorAll("[data-spot]").length;
   const spotLabel = document.getElementById("spot-count");
-  if (spotLabel) spotLabel.textContent = spotDone + " / " + spotAll;
+  if (spotLabel) spotLabel.textContent = spotDone + " / " + spotAll + " punktów „na miejscu”";
+  const planDone = document.querySelectorAll("[data-plan]:checked").length;
+  const planAll = document.querySelectorAll("[data-plan]").length;
+  const planLabel = document.getElementById("plan-count");
+  if (planLabel) planLabel.textContent = "Postęp planu: " + planDone + " / " + planAll + " punktów odhaczone.";
 
   const verdict = document.getElementById("live-verdict");
   if (!verdict) return;
@@ -793,6 +798,11 @@ function exportNotes() {
   lines.push("ID 6151382903 · 32 000 zł · 181 576 km · Poznań");
   lines.push("Notatka z " + new Date().toLocaleString("pl-PL"));
   lines.push("Moja granica ceny: " + (state.priceMax || "—") + " zł");
+  lines.push("");
+  lines.push("Plan oględzin (Bielicowa / Naramowice, 90–120 min)");
+  document.querySelectorAll("[data-plan]").forEach((box) => {
+    lines.push((box.checked ? "[x] " : "[ ] ") + box.dataset.label);
+  });
   lines.push("");
   lines.push("Pilnowane z poradnika");
   document.querySelectorAll("[data-watch]").forEach((box) => {
@@ -866,6 +876,9 @@ function setupChrome() {
     document.getElementById("pytania").scrollIntoView({ behavior: "smooth" });
   });
   document.body.addEventListener("click", onQuestionClick);
+  if (!location.hash || location.hash === "#") {
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
 }
 
 async function restoreAudio() {
@@ -886,6 +899,7 @@ function registerSw() {
 
 bindSimpleChecks("[data-watch]", "watches");
 bindSimpleChecks("[data-spot]", "spot");
+bindSimpleChecks("[data-plan]", "plan");
 bindPaint();
 bindDecision();
 renderQuestions();

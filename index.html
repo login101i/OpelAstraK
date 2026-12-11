@@ -4,226 +4,514 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#101214">
+  <meta name="theme-color" content="#f8f9fa">
   <title>Astra K — lista przy sprzedawcy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #101214;
-      --bg-2: #181c21;
-      --card: #1c2128;
-      --line: #313843;
-      --text: #f3f5f7;
-      --muted: #a8b1bb;
-      --ok: #8ee0b5;
-      --ok-bg: #143526;
-      --warn: #ffd48a;
-      --warn-bg: #3a2c12;
-      --stop: #ffb4b4;
-      --stop-bg: #3d1717;
-      --link: #b7d0ff;
-      --accent: #e8c27a;
-      color-scheme: dark;
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-2: #f1f3f4;
+      --line: #dadce0;
+      --line-strong: #bdc1c6;
+      --text: #202124;
+      --muted: #5f6368;
+      --primary: #1a73e8;
+      --primary-soft: #e8f0fe;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --stop: #c5221f;
+      --stop-bg: #fce8e6;
+      --link: #1a73e8;
+      --shadow: 0 1px 2px rgba(60, 64, 67, 0.18), 0 1px 3px 1px rgba(60, 64, 67, 0.08);
+      --radius: 16px;
+      --touch: 48px;
+      color-scheme: light;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 180px;
+      scroll-padding-bottom: 160px;
+    }
     body {
       margin: 0;
-      background:
-        radial-gradient(1200px 500px at 10% -10%, rgba(232, 194, 122, 0.08), transparent 50%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font: 17px/1.45 "Segoe UI", system-ui, sans-serif;
-      padding-bottom: calc(132px + env(safe-area-inset-bottom));
+      font: 18px/1.55 Roboto, "Segoe UI", system-ui, sans-serif;
+      padding-bottom: calc(140px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    body.big { font-size: 19px; }
+    body.big { font-size: 20px; }
     body.big .q h3 { font-size: 1.45rem; }
     a { color: var(--link); }
-    .wrap { width: min(860px, calc(100% - 28px)); margin: 0 auto; }
+    .wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
     .top {
       position: sticky;
       top: 0;
       z-index: 5;
-      background: rgba(16, 18, 20, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(248, 249, 250, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .top-row, .nav { display: flex; align-items: center; gap: 10px; }
-    .top-row { justify-content: space-between; padding: 10px 0 6px; }
-    .brand { font-weight: 750; letter-spacing: 0.04em; }
-    .brand span { color: var(--accent); }
+    .top-row { justify-content: space-between; padding: 12px 0 8px; }
+    .brand {
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+    .brand span { color: var(--primary); }
     .top-right { display: flex; align-items: center; gap: 8px; }
     .version {
       color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 650;
-      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 6px 12px;
+      background: var(--surface);
       white-space: nowrap;
     }
-    #big-type { min-height: 36px; padding: 6px 10px; font-size: 0.9rem; }
-    @media (max-width: 420px) {
-      .brand { font-size: 0.95rem; }
-      #big-type { padding: 6px 8px; }
+    #big-type {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      background: var(--surface);
     }
-    .top-progress {
-      padding: 0 0 8px;
-    }
+    .top-progress { padding: 0 0 10px; }
     .top-progress-meta {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 12px;
+      margin-bottom: 8px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.95rem;
     }
     .top-progress-meta strong { color: var(--text); font-weight: 700; }
-    .top-progress .progress { height: 10px; }
-    #top-progress-bar { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
-    .nav { flex-wrap: wrap; padding-bottom: 10px; }
+    .top-progress .progress { height: 12px; }
+    #top-progress-bar {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      transition: width 0.2s ease;
+      border-radius: 99px;
+    }
+    .nav { flex-wrap: wrap; padding-bottom: 12px; gap: 8px; }
     .nav a {
-      color: var(--text);
+      color: var(--muted);
       text-decoration: none;
-      border: 1px solid var(--line);
+      border: 1px solid transparent;
       border-radius: 999px;
-      padding: 7px 11px;
+      padding: 10px 16px;
       white-space: nowrap;
-      background: var(--bg-2);
-      font-size: 0.95rem;
+      background: transparent;
+      font-size: 0.98rem;
+      font-weight: 500;
+      min-height: var(--touch);
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav a:hover { background: var(--surface-2); color: var(--text); }
+    .nav a.primary-nav {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
     }
     button, .ghost {
       font: inherit;
       color: var(--text);
-      background: var(--bg-2);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      min-height: 44px;
-      padding: 8px 12px;
+      border-radius: 24px;
+      min-height: var(--touch);
+      padding: 10px 16px;
+      cursor: pointer;
+      box-shadow: none;
     }
-    button.primary { background: var(--accent); color: #1a1408; border-color: transparent; font-weight: 700; }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 500;
+    }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; margin-bottom: 8px; }
-    h2 { font-size: 1.35rem; margin-bottom: 8px; }
-    .lede { color: var(--muted); font-size: 1.05rem; }
+    h1 {
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    h3 { font-size: 1.15rem; font-weight: 500; }
+    .lede { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
     .meta span, .meta a, .pill {
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 6px 10px;
+      padding: 8px 14px;
       color: var(--muted);
-      background: var(--bg-2);
+      background: var(--surface);
       text-decoration: none;
+      font-size: 0.95rem;
     }
-    .meta a { color: var(--link); }
-    .fits { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0; }
-    @media (min-width: 740px) { .fits { grid-template-columns: repeat(3, 1fr); } }
+    .meta a { color: var(--primary); font-weight: 500; }
+    .fits { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+    @media (min-width: 760px) { .fits { grid-template-columns: repeat(3, 1fr); } }
     .fit, .card, .q, .note {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
-    .fit strong { display: block; font-size: 1.15rem; margin: 4px 0; }
-    .tag { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .fit strong { display: block; font-size: 1.15rem; margin: 6px 0; }
+    .fit p, .card p, .note p { color: var(--muted); }
+    .tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
     .tag.ok { color: var(--ok); }
     .tag.stop { color: var(--stop); }
-    .split { display: grid; gap: 10px; }
-    @media (min-width: 740px) { .split { grid-template-columns: 1fr 1fr; } }
-    .good { box-shadow: inset 3px 0 0 var(--ok); }
-    .bad { box-shadow: inset 3px 0 0 #e15b5b; }
-    ul { margin: 0; padding-left: 1.1rem; }
-    li + li { margin-top: 8px; }
-    section { margin: 28px 0; scroll-margin-top: 150px; }
-    html { scroll-padding-top: 140px; scroll-padding-bottom: 150px; }
-    .check-list { display: grid; gap: 8px; }
+    .split { display: grid; gap: 12px; }
+    @media (min-width: 760px) { .split { grid-template-columns: 1fr 1fr; } }
+    .good { box-shadow: var(--shadow), inset 4px 0 0 #34a853; }
+    .bad { box-shadow: var(--shadow), inset 4px 0 0 #ea4335; }
+    ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+    li + li { margin-top: 10px; }
+    section { margin: 28px 0; scroll-margin-top: 180px; }
+    .check-list { display: grid; gap: 10px; }
     .check-list label, .chk {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: flex-start;
-      min-height: 44px;
-      padding: 10px 12px;
+      min-height: var(--touch);
+      padding: 14px 16px;
       border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--bg-2);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.4;
     }
-    input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; margin-top: 1px; flex: none; }
-    .chk:has(input:checked) { border-color: #8ea0b8; }
-    .chk.ok:has(input:checked) { background: var(--ok-bg); color: var(--ok); }
-    .chk.warn:has(input:checked) { background: var(--warn-bg); color: var(--warn); }
-    .chk.stop:has(input:checked) { background: var(--stop-bg); color: var(--stop); }
-    .paint { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .paint label { display: grid; gap: 4px; color: var(--muted); font-size: 0.92rem; }
+    input[type="checkbox"], input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex: none;
+      accent-color: var(--primary);
+    }
+    .chk:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+    .chk.ok:has(input:checked) { background: var(--ok-bg); color: var(--ok); border-color: #81c995; }
+    .chk.warn:has(input:checked) { background: var(--warn-bg); color: var(--warn); border-color: #fdd663; }
+    .chk.stop:has(input:checked) { background: var(--stop-bg); color: var(--stop); border-color: #f28b82; }
+    .paint {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) { .paint { grid-template-columns: repeat(3, 1fr); } }
+    .paint label { display: grid; gap: 6px; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
     input[type="text"], input[type="number"], textarea, input[type="search"] {
       width: 100%;
       font: inherit;
       color: var(--text);
-      background: #10141a;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 16px;
+      padding: 14px 16px;
+      font-size: 18px;
+      min-height: var(--touch);
     }
-    textarea { resize: vertical; min-height: 84px; }
-    .toolbar { display: grid; gap: 8px; margin: 12px 0; }
-    .chips { display: flex; gap: 8px; overflow: auto; padding-bottom: 4px; }
-    .chip.active { background: var(--accent); color: #1a1408; border-color: transparent; font-weight: 700; }
-    .q, textarea { scroll-margin-top: 140px; scroll-margin-bottom: 160px; }
-    .q + .q { margin-top: 12px; }
-    .q[data-status="ok"] { box-shadow: inset 4px 0 0 #2f9e6b; }
-    .q[data-status="warn"] { box-shadow: inset 4px 0 0 #d39a32; }
-    .q[data-status="stop"] { box-shadow: inset 4px 0 0 #d24b4b; }
-    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    input:focus, textarea:focus, button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.45; }
+    .toolbar {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 18px;
+      position: sticky;
+      top: 148px;
+      z-index: 3;
+      background: rgba(248, 249, 250, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .chips { display: flex; gap: 8px; overflow: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .q, textarea { scroll-margin-top: 220px; scroll-margin-bottom: 170px; }
+    .q + .q { margin-top: 14px; }
+    .q[data-status="ok"] { box-shadow: var(--shadow), inset 5px 0 0 #34a853; }
+    .q[data-status="warn"] { box-shadow: var(--shadow), inset 5px 0 0 #fbbc04; }
+    .q[data-status="stop"] { box-shadow: var(--shadow), inset 5px 0 0 #ea4335; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .num {
-      width: 36px; height: 36px; display: grid; place-items: center;
-      border-radius: 50%; background: #10141a; border: 1px solid var(--line); font-weight: 700;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
     }
-    .badge { color: var(--muted); font-size: 0.86rem; }
-    .q h3 { font-size: 1.22rem; line-height: 1.3; }
-    .ad { color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 10px 12px; }
-    details { margin: 8px 0 12px; }
-    summary { cursor: pointer; color: var(--link); min-height: 44px; display: flex; align-items: center; }
-    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .field-label { display: block; margin-bottom: 6px; color: var(--muted); }
-    .rec { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .badge {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--surface-2);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .q[data-status="ok"] .badge { background: var(--ok-bg); color: var(--ok); }
+    .q[data-status="warn"] .badge { background: var(--warn-bg); color: var(--warn); }
+    .q[data-status="stop"] .badge { background: var(--stop-bg); color: var(--stop); }
+    .q h3 {
+      font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+      font-size: 1.28rem;
+      line-height: 1.35;
+      font-weight: 500;
+      margin-bottom: 10px;
+      max-width: 42em;
+    }
+    .ad {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid #fdd663;
+      font-size: 0.98rem;
+    }
+    details { margin: 10px 0 14px; }
+    details p { color: var(--muted); margin: 8px 0 0; }
+    summary {
+      cursor: pointer;
+      color: var(--primary);
+      min-height: var(--touch);
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+    .checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 760px) {
+      .checks { grid-template-columns: repeat(4, 1fr); }
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .rec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
     .rec[data-mode="idle"] [data-act="stop"],
     .rec[data-mode="saved"] [data-act="stop"],
     .rec[data-mode="idle"] [data-act="del"],
     .rec[data-mode="recording"] [data-act="del"],
     .rec[data-mode="recording"] [data-act="rec"] { display: none; }
-    .rec[data-mode="recording"] { outline: 1px solid #d24b4b; border-radius: 12px; padding: 8px; }
-    .rec-time { color: var(--stop); font-variant-numeric: tabular-nums; }
-    audio { width: 100%; margin-top: 8px; }
-    .choices { display: grid; gap: 8px; }
+    .rec[data-mode="recording"] {
+      outline: 2px solid var(--stop);
+      border-radius: 14px;
+      padding: 10px;
+      background: var(--stop-bg);
+    }
+    .rec-time { color: var(--stop); font-variant-numeric: tabular-nums; font-weight: 700; }
+    audio { width: 100%; margin-top: 10px; }
+    .choices { display: grid; gap: 10px; }
     .choices label { align-items: center; }
     .dock {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(16, 18, 20, 0.96);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
       border-top: 1px solid var(--line);
-      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(60, 64, 67, 0.08);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     }
-    .dock-inner { width: min(860px, 100%); margin: 0 auto; display: grid; gap: 8px; }
+    .dock-inner { width: min(980px, 100%); margin: 0 auto; display: grid; gap: 8px; }
     #live-verdict {
       margin: 0;
-      font-weight: 650;
-      font-size: 0.95rem;
-      line-height: 1.3;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      color: var(--text);
     }
     #live-verdict[data-tone="ok"] { color: var(--ok); }
     #live-verdict[data-tone="warn"] { color: var(--warn); }
     #live-verdict[data-tone="stop"] { color: var(--stop); }
     .dock-row { display: flex; gap: 10px; align-items: center; }
-    .progress { flex: 1; height: 8px; background: #2a313a; border-radius: 99px; overflow: hidden; }
-    #progress-bar { display: block; height: 100%; width: 0; background: var(--accent); }
-    #progress-label, #save-state { margin: 0; color: var(--muted); font-size: 0.86rem; }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cold { border-color: #d24b4b; }
-    noscript { display: block; padding: 16px; background: var(--stop-bg); }
+    .progress {
+      flex: 1;
+      height: 10px;
+      background: #e8eaed;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    #progress-bar {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      border-radius: 99px;
+    }
+    #progress-label, #save-state { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .cold {
+      border-color: #f28b82;
+      background: linear-gradient(180deg, #fff 0%, #fff8f7 100%);
+    }
+    .intro-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .intro-mini a { font-weight: 500; }
+    .time-banner {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--primary-soft);
+      border: 1px solid #c2d7f8;
+    }
+    @media (min-width: 760px) {
+      .time-banner { grid-template-columns: 1.2fr 1fr 1fr; align-items: center; }
+    }
+    .time-banner strong { display: block; font-size: 1.35rem; color: var(--primary); margin-top: 2px; }
+    .time-banner span { color: var(--muted); font-size: 0.92rem; }
+    .seller-script {
+      background: #fff;
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .seller-script p { margin: 0; }
+    .phase {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 0 0 14px;
+    }
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .phase-head h3 { margin: 0; font-size: 1.2rem; }
+    .phase-time {
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .phase.now { border-color: #aecbfa; box-shadow: var(--shadow), inset 5px 0 0 var(--primary); }
+    .phase.drive { border-color: #ceead6; box-shadow: var(--shadow), inset 5px 0 0 #34a853; }
+    .phase.after { border-color: #fdd663; box-shadow: var(--shadow), inset 5px 0 0 #fbbc04; }
+    .route-grid {
+      display: grid;
+      gap: 12px;
+      margin: 12px 0 0;
+    }
+    @media (min-width: 760px) { .route-grid { grid-template-columns: 1fr 1fr; } }
+    .route-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+    }
+    .route-card h4 { margin: 0 0 8px; font-size: 1.05rem; }
+    .route-card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .route-card a { font-weight: 500; }
+    .loop-steps { margin: 10px 0 0; padding-left: 1.2rem; color: var(--muted); }
+    .loop-steps li + li { margin-top: 8px; }
+    #plan-count { margin-top: 8px; }
+    noscript {
+      display: block;
+      padding: 16px;
+      background: var(--stop-bg);
+      color: var(--stop);
+    }
+    @media (min-width: 768px) {
+      body { font-size: 19px; }
+      .wrap { width: min(1040px, calc(100% - 48px)); }
+      .q { padding: 22px; }
+      .q h3 { font-size: 1.35rem; }
+      .check-list label, .chk { padding: 16px 18px; font-size: 1.02rem; }
+      .toolbar { top: 156px; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 0.92rem; }
+      #big-type { padding: 6px 8px; }
+      .checks { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -232,7 +520,7 @@
       <div class="brand">ASTRA <span>K</span> · LISTA</div>
       <div class="top-right">
         <button type="button" id="big-type">Duża czcionka</button>
-        <span class="version" title="Wersja strony">v 1.2</span>
+        <span class="version" title="Wersja strony">v 1.4</span>
       </div>
     </div>
     <div class="wrap top-progress" aria-live="polite">
@@ -243,14 +531,240 @@
       <div class="progress" aria-hidden="true"><span id="top-progress-bar"></span></div>
     </div>
     <nav class="wrap nav">
-      <a href="#oferta">Ogłoszenie</a>
+      <a href="#pytania" class="primary-nav">40 pytań</a>
+      <a href="#plan">Plan 90–120 min</a>
       <a href="#miejscu">Na miejscu</a>
-      <a href="#pytania">40 pytań</a>
+      <a href="#oferta">Ogłoszenie</a>
       <a href="#decyzja">Decyzja</a>
     </nav>
   </header>
 
   <main class="wrap">
+    <section id="pytania">
+      <p class="tag">Od razu do pytań · tablet</p>
+      <h1>40 pytań do Marcina</h1>
+      <p class="lede">Czytasz pytanie na głos. Odpowiedź wpisujesz, nagrywasz albo odhaczasz. Podpowiedź jest zwinięta, żeby przy aucie było widać samo pytanie.</p>
+      <p class="intro-mini">
+        <span>Astra K kombi · 150 KM · 181 576 km · 32 000 zł</span>
+        <a href="https://www.otomoto.pl/osobowe/oferta/opel-astra-ID6IizHh.html">Otomoto</a>
+        <a href="#plan">Plan oględzin i trasa</a>
+        <a href="#oferta">Szybka ocena oferty</a>
+        <a href="#miejscu">Zimny start i miernik</a>
+      </p>
+      <div class="toolbar">
+        <div class="chips">
+          <button type="button" class="chip active" data-cat="all">Wszystkie</button>
+          <button type="button" class="chip" data-cat="formal">Formalne</button>
+          <button type="button" class="chip" data-cat="body">Lakier</button>
+          <button type="button" class="chip" data-cat="engine">Silnik</button>
+          <button type="button" class="chip" data-cat="drive">Skrzynia</button>
+          <button type="button" class="chip" data-cat="cabin">Wnętrze</button>
+        </div>
+        <input id="search" type="search" placeholder="Szukaj w pytaniach" autocomplete="off">
+        <label class="chk"><input type="checkbox" id="only-open"> Tylko jeszcze puste</label>
+      </div>
+      <div id="questions"></div>
+    </section>
+
+    <section id="plan">
+      <p class="tag">Bielicowa · Naramowice · do pokazania sprzedawcy</p>
+      <h1>Plan oględzin — ok. 90–120 minut</h1>
+      <p class="lede">To jest gotowy scenariusz, który możesz odczytać Marcinowi na początku. Dzięki temu wie, że nie „przeglądasz 5 minut”, tylko robisz pełny test. Poniżej etapy w kolejności, z czasem i checklistą.</p>
+
+      <div class="time-banner">
+        <div>
+          <span>Całość na ulicy</span>
+          <strong>90–120 min</strong>
+        </div>
+        <div>
+          <span>Oględziny na parkingu</span>
+          <strong>45–60 min</strong>
+        </div>
+        <div>
+          <span>Jazda + powrót</span>
+          <strong>30–40 min</strong>
+        </div>
+      </div>
+
+      <article class="seller-script">
+        <p><strong>Tekst do sprzedawcy:</strong> „Chciałbym poświęcić około półtorej do dwóch godzin. Najpierw dokumenty i zimny start, potem miernik lakieru i komora silnika, potem jazda próbna w okolicy — kawałek Lechickiej na 5. i 6. bieg oraz kilka ulic osiedlowych pod zawieszenie. Po powrocie jeszcze raz silnik na ciepło. Bez umowy i zadatku dzisiaj, a jeśli wszystko będzie wyglądało OK, umawiamy się na moją stację diagnostyczną.”</p>
+      </article>
+
+      <article class="phase now">
+        <div class="phase-head">
+          <h3>0. Zanim wyjedziesz z domu</h3>
+          <span class="phase-time">10 min · wczoraj / rano</span>
+        </div>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p0a" data-label="Napisane do Marcina: zimne auto, 90–120 min, jazda i stacja"> Napisz do Marcina: auto ma stać kilka godzin nieodpalane, masz 90–120 min, chcesz jazdę i zgodę na stację.</label>
+          <label><input type="checkbox" data-plan data-key="p0b" data-label="Druga osoba jedzie ze mną"> Druga osoba jedzie z Tobą. Ty prowadzisz rozmowę, ona patrzy i słucha.</label>
+          <label><input type="checkbox" data-plan data-key="p0c" data-label="Miernik, latarka, tablet, powerbank, kabel do CarPlay"> Miernik lakieru, latarka, tablet z tą stroną, powerbank, kabel do CarPlay/Android Auto.</label>
+          <label><input type="checkbox" data-plan data-key="p0d" data-label="Gotowa granica ceny i trasa w Maps"> Granica ceny wpisana w decyzji. Trasa poniżej otwarta w Mapach Google offline / pinach.</label>
+        </div>
+      </article>
+
+      <article class="phase now">
+        <div class="phase-head">
+          <h3>1. Spotkanie — dokumenty, zanim cokolwiek odpalicie</h3>
+          <span class="phase-time">15–20 min</span>
+        </div>
+        <p class="lede">Maska ma być zimna. Jeśli silnik jest już ciepły, nie zaczynajcie jazdy „na szybko” — albo czekacie, albo umawiacie inny termin.</p>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p1a" data-label="Przedstawiony plan 90–120 min"> Przedstawiasz plan 90–120 min (tekst wyżej).</label>
+          <label><input type="checkbox" data-plan data-key="p1b" data-label="Dowód osobisty = dowód rejestracyjny = umowa"> Dowód osobisty Marcina = dowód rejestracyjny = kto będzie na umowie.</label>
+          <label><input type="checkbox" data-plan data-key="p1c" data-label="VIN zgodny na szybie, słupku i w dowodzie"> VIN: szyba, słupek, dowód — ten sam.</label>
+          <label><input type="checkbox" data-plan data-key="p1d" data-label="Przegląd, OC, kluczyki, książka, faktury"> Daty przeglądu i OC, dwa kluczyki w dłoni, książka serwisowa i faktury oleju.</label>
+          <label><input type="checkbox" data-plan data-key="p1e" data-label="Pytania formalne 1–8 zadane"> Pytania formalne 1–8 (aktualność, właściciel, salon, właściciele, serwis).</label>
+          <label><input type="checkbox" data-plan data-key="p1f" data-label="Maska zimna przed odpaleniem"> Dotykasz maski — zimna. Dopiero wtedy idziecie do startu.</label>
+        </div>
+      </article>
+
+      <article class="phase now">
+        <div class="phase-head">
+          <h3>2. Zimny start — najważniejsze 15 sekund</h3>
+          <span class="phase-time">5–8 min</span>
+        </div>
+        <p class="lede">Nagraj pierwsze sekundy. Szukasz metalicznego grzechotu łańcucha, który potem cichnie. Potem kontrolki na desce.</p>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p2a" data-label="Zimny start nagrany"> Zimny start nagrany (przycisk w sekcji „Na miejscu”).</label>
+          <label><input type="checkbox" data-plan data-key="p2b" data-label="Brak grzechotu łańcucha albo zapisana flaga"> Brak grzechotu / jeśli jest — czerwona flaga przy pytaniu 26.</label>
+          <label><input type="checkbox" data-plan data-key="p2c" data-label="Kontrolki gaśnie, brak Check Engine"> Po odpaleniu kontrolki gasną, brak Check Engine.</label>
+          <label><input type="checkbox" data-plan data-key="p2d" data-label="Silnik pracuje równo na wolnych"> Silnik pracuje równo na wolnych, bez dymu i bez stuków.</label>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase-head">
+          <h3>3. Po odpaleniu, ale przed jazdą — lakier, karoseria, silnik</h3>
+          <span class="phase-time">20–25 min</span>
+        </div>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p3a" data-label="Miernik lakieru zrobiony"> Miernik lakieru — liczby w tabeli. Pytania 9–16.</label>
+          <label><input type="checkbox" data-plan data-key="p3b" data-label="Progi, nadkola, klapa, szczeliny"> Progi, nadkola, klapa, szczeliny drzwi — latarka przy ziemi.</label>
+          <label><input type="checkbox" data-plan data-key="p3c" data-label="Daty na szybach"> Daty w rogach szyb vs. rocznik 2018.</label>
+          <label><input type="checkbox" data-plan data-key="p3d" data-label="Komora: zapocenia, olej, turbo, LPG"> Komora: zapocenia, olej pod spodem, okolice turbosprężarki, ślady LPG. Pytania 17–28.</label>
+          <label><input type="checkbox" data-plan data-key="p3e" data-label="Bagnet i poziom oleju"> Bagnet / wskazanie oleju — nie na minimum.</label>
+          <label><input type="checkbox" data-plan data-key="p3f" data-label="Wnętrze i elektronika na postoju"> Wnętrze na postoju: klima, grzane fotele i kierownica, IntelliLink, CarPlay, Opel Eye, zapach. Pytania 34–38.</label>
+        </div>
+      </article>
+
+      <article class="phase drive">
+        <div class="phase-head">
+          <h3>4. Jazda próbna — trasa spod Bielicowej</h3>
+          <span class="phase-time">30–40 min · ok. 12–18 km</span>
+        </div>
+        <p class="lede">Cel: 5. i 6. bieg na prostej (szum skrzyni M32), gaz/odpuszczenie lewarka, zawieszenie na dziurach i torach, ściąganie na prostej. Pytania 29–33 i 36.</p>
+
+        <div class="route-grid">
+          <article class="route-card">
+            <h4>Proste / szybsze odcinki</h4>
+            <p><a href="https://www.google.com/maps/dir/?api=1&destination=Lechicka,+Pozna%C5%84" target="_blank" rel="noopener">Ul. Lechicka (DK92)</a> — 2–3 min od Bielicowej. Prosta dwujezdniowa. Tu robisz ok. 70–90 km/h: 5. bieg ~80, 6. bieg ~100 jeśli ruch pozwala. Słuchasz huku skrzyni i sprawdzasz, czy lewarek nie „pływa” przy dodaniu i puszczeniu gazu.</p>
+            <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Naramowicka+Pozna%C5%84" target="_blank" rel="noopener">Ul. Naramowicka</a> — dłuższa prosta miejska północ–południe. Dobry zapas na zmiany biegów i płynność skrzyni bez autostrady.</p>
+          </article>
+          <article class="route-card">
+            <h4>Dziurawe / osiedlowe</h4>
+            <p>Wokół <strong>Osiedla Witaj / Bielicowa / Czarnucha</strong> — nowe osiedlowe, progi, nierówny asfalt i place budowy. Potem <a href="https://www.google.com/maps/search/?api=1&query=Rubie%C5%BC+Pozna%C5%84+Naramowice" target="_blank" rel="noopener">Rubież</a>, okolice <strong>Karpiej / Sarmackiej</strong> oraz starsze uliczki przy <a href="https://www.google.com/maps/search/?api=1&query=Murawa+Pozna%C5%84" target="_blank" rel="noopener">Murawie</a> i <strong>Kmiecej</strong>.</p>
+            <p style="margin-top:8px">Na <strong>Naramowickiej / Serbskiej</strong> złap przejazd przez tory albo poprzeczne nierówności — stuki zawieszenia wychodzą właśnie tam.</p>
+          </article>
+        </div>
+
+        <h4 style="margin:16px 0 8px">Proponowana pętla (do Map)</h4>
+        <ol class="loop-steps">
+          <li><strong>Start:</strong> Bielicowa — wyjazd lokalnymi (Czarnucha / osiedlowe) · 3–5 min · zawieszenie, progi.</li>
+          <li><strong>Wyjazd na Naramowicką</strong> w stronę Lechickiej · zmiany biegów, cichość kabiny.</li>
+          <li><strong>Lechicka</strong> w jedną stronę 1–2 km, zawrót przy bezpiecznym zjeździe, powrót · test 5/6 biegu i lewarka.</li>
+          <li><strong>Powrót przez Serbską / Rubież / osiedlowe</strong> · tory, dziury, ściąganie na krótkiej prostej 50–70 km/h.</li>
+          <li><strong>Meta:</strong> z powrotem na Bielicową · auto zostaje odpalone do oględzin na ciepło.</li>
+        </ol>
+        <p class="lede" style="margin-top:12px"><a href="https://www.google.com/maps/dir/Bielicowa,+Pozna%C5%84/Lechicka,+Pozna%C5%84/Serbska,+Pozna%C5%84/Bielicowa,+Pozna%C5%84" target="_blank" rel="noopener">Otwórz szkic trasy w Google Maps</a> · popraw trasę na miejscu według korków i remontów tramwajowych.</p>
+
+        <div class="check-list" style="margin-top:14px">
+          <label><input type="checkbox" data-plan data-key="p4a" data-label="Osiedlowe i progi przejechane"> Osiedlowe + progi: brak stuków albo stuki zapisane.</label>
+          <label><input type="checkbox" data-plan data-key="p4b" data-label="Lechicka: 5 i 6 bieg bez huku skrzyni"> Lechicka: 5. i 6. bieg bez huku / wycia skrzyni.</label>
+          <label><input type="checkbox" data-plan data-key="p4c" data-label="Lewarek nie rusza się przy gazie"> Gaz i odpuszczenie — lewarek został w dłoni.</label>
+          <label><input type="checkbox" data-plan data-key="p4d" data-label="Auto nie ściąga, kierownica nie drży"> Na prostej nie ściąga, kierownica nie drży.</label>
+          <label><input type="checkbox" data-plan data-key="p4e" data-label="Turbo ciągnie, biegi wchodzą, klima w jeździe"> Turbo ciągnie od ~2 tys. obr., biegi wchodzą, klima chłodzi w jeździe.</label>
+          <label><input type="checkbox" data-plan data-key="p4f" data-label="Znaki / asystent pasa bez błędów"> Znaki / asystent pasa bez błędów na desce.</label>
+        </div>
+      </article>
+
+      <article class="phase after">
+        <div class="phase-head">
+          <h3>5. Po jeździe — silnik na ciepło i domknięcie</h3>
+          <span class="phase-time">10–15 min</span>
+        </div>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p5a" data-label="Po jeździe: zapocenia i zapachy pod maską"> Od razu po postoju: zapocenia, zapach spalin/oleju pod maską.</label>
+          <label><input type="checkbox" data-plan data-key="p5b" data-label="Pod autem na ciepło: wycieki"> Zajrzyj pod auto / na podkład — świeże krople.</label>
+          <label><input type="checkbox" data-plan data-key="p5c" data-label="Pytanie dlaczego sprzedaje i zgoda na stację"> Pytanie 40 (dlaczego sprzedaje) + pytanie 39 (Twoja stacja / ASO) z konkretnym terminem.</label>
+          <label><input type="checkbox" data-plan data-key="p5d" data-label="Bez umowy i zadatku dziś"> Żadnej umowy ani zadatku dziś. Decyzja dopiero po kanale / komputerze.</label>
+          <label><input type="checkbox" data-plan data-key="p5e" data-label="Notatki wyeksportowane albo zrzuty"> Eksport notatek .txt albo zrzuty ekranu z flagami.</label>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase-head">
+          <h3>6. Po oględzinach — osobny dzień</h3>
+          <span class="phase-time">1–2 h na stacji</span>
+        </div>
+        <div class="check-list">
+          <label><input type="checkbox" data-plan data-key="p6a" data-label="Stacja: komputer, zawieszenie, hamulce, podwozie"> Wybrana stacja: komputer, zawieszenie, hamulce, podwozie, ewentualnie endoskop / kompresja jeśli mechanik poleci.</label>
+          <label><input type="checkbox" data-plan data-key="p6b" data-label="Negocjacja dopiero po raporcie"> Negocjacja ceny dopiero z raportem w ręku — nie na parkingu „na emocjach”.</label>
+        </div>
+        <p id="plan-count" class="lede"></p>
+      </article>
+    </section>
+
+    <section id="miejscu">
+      <h2>Na miejscu, zanim pogadasz o cenie</h2>
+      <article class="card cold">
+        <h3>Najpierw zimny start</h3>
+        <p>Auto ma postać kilka godzin. Dotknij maski. Jak jest ciepła, grzechot łańcucha już przepadł — umów się na inny termin. Jak jest zimna, nagraj pierwsze 15 sekund zanim ktokolwiek doda gazu. Metaliczny grzechot, który cichnie, to czerwona flaga przy 181 tys. km. Wymiana łańcucha to zwykle kilka tysięcy złotych.</p>
+        <div class="rec" data-rec="cold" data-mode="idle">
+          <button type="button" data-act="rec">Nagraj zimny start</button>
+          <button type="button" data-act="stop">Stop</button>
+          <button type="button" data-act="del">Usuń nagranie</button>
+          <span class="rec-time"></span>
+        </div>
+        <div class="player" data-player="cold"></div>
+      </article>
+
+      <div class="check-list" style="margin-top:12px">
+        <label><input type="checkbox" data-spot data-key="s1" data-label="Maska była zimna przed odpaleniem"> Maska była zimna, zanim ktokolwiek odpalił.</label>
+        <label><input type="checkbox" data-spot data-key="s2" data-label="Zimny start nagrany"> Zimny start nagrany.</label>
+        <label><input type="checkbox" data-spot data-key="s3" data-label="VIN zgodny na szybie, słupku i w dowodzie"> VIN zgodny: szyba, słupek, dowód.</label>
+        <label><input type="checkbox" data-spot data-key="s4" data-label="Ta sama osoba w dowodzie osobistym, rejestracyjnym i na umowie"> Ta sama osoba w dowodzie osobistym, rejestracyjnym i na umowie.</label>
+        <label><input type="checkbox" data-spot data-key="s5" data-label="Kluczyki sprawdzone w dłoni"> Kluczyki sprawdzone w dłoni, nie „są w domu”.</label>
+        <label><input type="checkbox" data-spot data-key="s6" data-label="Miernik lakieru zrobiony"> Miernik zrobiony, liczby wpisane niżej.</label>
+        <label><input type="checkbox" data-spot data-key="s7" data-label="Progi, nadkola i klapa obejrzane latarką"> Progi, nadkola i klapa obejrzane latarką przy ziemi.</label>
+        <label><input type="checkbox" data-spot data-key="s8" data-label="Pod dywanikami i w bagażniku sucho"> Pod dywanikami i w bagażniku sucho, śruby nie wyglądają na świeżo ruszane.</label>
+        <label><input type="checkbox" data-spot data-key="s9" data-label="Daty na szybach sprawdzone"> Daty w rogach szyb sprawdzone.</label>
+        <label><input type="checkbox" data-spot data-key="s10" data-label="Jazda na 5 i 6 biegu zrobiona"> Jazda na 5. biegu około 80 km/h i na 6. około 100 km/h. Gaz i odpuszczenie — lewarek został w dłoni.</label>
+        <label><input type="checkbox" data-spot data-key="s11" data-label="Nierówności i ściąganie sprawdzone"> Tory albo progi przejechane, auto nie ściąga na prostej.</label>
+        <label><input type="checkbox" data-spot data-key="s12" data-label="Klima chłodzi i deska jest czysta"> Klima chłodzi, w kabinie nie czuć papierosów, po odpaleniu deska gaśnie.</label>
+        <label><input type="checkbox" data-spot data-key="s13" data-label="Druga osoba jest na oględzinach"> Druga osoba jest ze mną.</label>
+        <label><input type="checkbox" data-spot data-key="s14" data-label="Termin diagnostyki ustalony, zadatku nie dałem"> Termin diagnostyki ustalony. Zadatku nie dałem.</label>
+      </div>
+      <p id="spot-count" class="lede"></p>
+
+      <h3>Miernik lakieru, w mikrometrach</h3>
+      <p class="lede">Na stalowych elementach fabryka zwykle trzyma wąski zakres, często około 100–150 µm. Ważniejsza od jednej liczby jest różnica między sąsiadami. Powyżej około 200–250 µm najczęściej jest lakier wtórny, powyżej około 400 µm szpachla. Zderzaki są z tworzywa — ten miernik ich nie oceni. Lewa strona ma być podobna do prawej.</p>
+      <div class="paint">
+        <label>Maska <input inputmode="decimal" data-paint="maska" data-label="Maska"></label>
+        <label>Dach <input inputmode="decimal" data-paint="dach" data-label="Dach"></label>
+        <label>Błotnik przód lewy <input inputmode="decimal" data-paint="bl-pl" data-label="Błotnik przód lewy"></label>
+        <label>Błotnik przód prawy <input inputmode="decimal" data-paint="bl-pp" data-label="Błotnik przód prawy"></label>
+        <label>Drzwi przód lewe <input inputmode="decimal" data-paint="dr-pl" data-label="Drzwi przód lewe"></label>
+        <label>Drzwi przód prawe <input inputmode="decimal" data-paint="dr-pp" data-label="Drzwi przód prawe"></label>
+        <label>Drzwi tył lewe <input inputmode="decimal" data-paint="dr-tl" data-label="Drzwi tył lewe"></label>
+        <label>Drzwi tył prawe <input inputmode="decimal" data-paint="dr-tp" data-label="Drzwi tył prawe"></label>
+        <label>Próg lewy <input inputmode="decimal" data-paint="pr-l" data-label="Próg lewy"></label>
+        <label>Próg prawy <input inputmode="decimal" data-paint="pr-p" data-label="Próg prawy"></label>
+        <label>Klapa <input inputmode="decimal" data-paint="klapa" data-label="Klapa"></label>
+        <label>Słupek przedni <input inputmode="decimal" data-paint="slupek" data-label="Słupek przedni"></label>
+      </div>
+    </section>
+
     <section id="oferta">
       <p class="tag">Opel Astra K Sports Tourer · Dynamic · 2018</p>
       <h1>Moc i miejsce się zgadzają. Ta sztuka jeszcze nie jest sprawdzona.</h1>
@@ -306,10 +820,7 @@
           </ul>
         </article>
       </div>
-      <p class="lede">Na miejscu nie słyszę silnika i nie mierzę lakieru. Poniższa lista jest po to, żebyś zrobił to sam, na zimnym aucie, najlepiej z drugą osobą.</p>
-    </section>
 
-    <section>
       <h2>Dziesięć rzeczy, które masz mieć z tyłu głowy</h2>
       <div class="check-list" id="watches">
         <label><input type="checkbox" data-watch data-key="w1" data-label="Dowód osobisty sprzedawcy zgadza się z dowodem rejestracyjnym"> Dowód osobisty = dowód rejestracyjny. „Dla brata” spowalnia rozmowę.</label>
@@ -323,74 +834,6 @@
         <label><input type="checkbox" data-watch data-key="w9" data-label="Jest ze mną druga osoba"> Jedziesz z drugą osobą. Ty słyszysz historię, ona patrzy na auto.</label>
         <label><input type="checkbox" data-watch data-key="w10" data-label="Brak zimnego startu albo mojej stacji kończy temat"> Brak zimnego startu albo Twojej stacji kończy temat. W ogłoszeniu zgoda już jest.</label>
       </div>
-    </section>
-
-    <section id="miejscu">
-      <h2>Na miejscu, zanim pogadasz o cenie</h2>
-      <article class="card cold">
-        <h3>Najpierw zimny start</h3>
-        <p>Auto ma postać kilka godzin. Dotknij maski. Jak jest ciepła, grzechot łańcucha już przepadł — umów się na inny termin. Jak jest zimna, nagraj pierwsze 15 sekund zanim ktokolwiek doda gazu. Metaliczny grzechot, który cichnie, to czerwona flaga przy 181 tys. km. Wymiana łańcucha to zwykle kilka tysięcy złotych.</p>
-        <div class="rec" data-rec="cold" data-mode="idle">
-          <button type="button" data-act="rec">Nagraj zimny start</button>
-          <button type="button" data-act="stop">Stop</button>
-          <button type="button" data-act="del">Usuń nagranie</button>
-          <span class="rec-time"></span>
-        </div>
-        <div class="player" data-player="cold"></div>
-      </article>
-
-      <div class="check-list" style="margin-top:12px">
-        <label><input type="checkbox" data-spot data-key="s1" data-label="Maska była zimna przed odpaleniem"> Maska była zimna, zanim ktokolwiek odpalił.</label>
-        <label><input type="checkbox" data-spot data-key="s2" data-label="Zimny start nagrany"> Zimny start nagrany.</label>
-        <label><input type="checkbox" data-spot data-key="s3" data-label="VIN zgodny na szybie, słupku i w dowodzie"> VIN zgodny: szyba, słupek, dowód.</label>
-        <label><input type="checkbox" data-spot data-key="s4" data-label="Ta sama osoba w dowodzie osobistym, rejestracyjnym i na umowie"> Ta sama osoba w dowodzie osobistym, rejestracyjnym i na umowie.</label>
-        <label><input type="checkbox" data-spot data-key="s5" data-label="Kluczyki sprawdzone w dłoni"> Kluczyki sprawdzone w dłoni, nie „są w domu”.</label>
-        <label><input type="checkbox" data-spot data-key="s6" data-label="Miernik lakieru zrobiony"> Miernik zrobiony, liczby wpisane niżej.</label>
-        <label><input type="checkbox" data-spot data-key="s7" data-label="Progi, nadkola i klapa obejrzane latarką"> Progi, nadkola i klapa obejrzane latarką przy ziemi.</label>
-        <label><input type="checkbox" data-spot data-key="s8" data-label="Pod dywanikami i w bagażniku sucho"> Pod dywanikami i w bagażniku sucho, śruby nie wyglądają na świeżo ruszane.</label>
-        <label><input type="checkbox" data-spot data-key="s9" data-label="Daty na szybach sprawdzone"> Daty w rogach szyb sprawdzone.</label>
-        <label><input type="checkbox" data-spot data-key="s10" data-label="Jazda na 5 i 6 biegu zrobiona"> Jazda na 5. biegu około 80 km/h i na 6. około 100 km/h. Gaz i odpuszczenie — lewarek został w dłoni.</label>
-        <label><input type="checkbox" data-spot data-key="s11" data-label="Nierówności i ściąganie sprawdzone"> Tory albo progi przejechane, auto nie ściąga na prostej.</label>
-        <label><input type="checkbox" data-spot data-key="s12" data-label="Klima chłodzi i deska jest czysta"> Klima chłodzi, w kabinie nie czuć papierosów, po odpaleniu deska gaśnie.</label>
-        <label><input type="checkbox" data-spot data-key="s13" data-label="Druga osoba jest na oględzinach"> Druga osoba jest ze mną.</label>
-        <label><input type="checkbox" data-spot data-key="s14" data-label="Termin diagnostyki ustalony, zadatku nie dałem"> Termin diagnostyki ustalony. Zadatku nie dałem.</label>
-      </div>
-      <p id="spot-count" class="lede"></p>
-
-      <h3>Miernik lakieru, w mikrometrach</h3>
-      <p class="lede">Na stalowych elementach fabryka zwykle trzyma wąski zakres, często około 100–150 µm. Ważniejsza od jednej liczby jest różnica między sąsiadami. Powyżej około 200–250 µm najczęściej jest lakier wtórny, powyżej około 400 µm szpachla. Zderzaki są z tworzywa — ten miernik ich nie oceni. Lewa strona ma być podobna do prawej.</p>
-      <div class="paint">
-        <label>Maska <input inputmode="decimal" data-paint="maska" data-label="Maska"></label>
-        <label>Dach <input inputmode="decimal" data-paint="dach" data-label="Dach"></label>
-        <label>Błotnik przód lewy <input inputmode="decimal" data-paint="bl-pl" data-label="Błotnik przód lewy"></label>
-        <label>Błotnik przód prawy <input inputmode="decimal" data-paint="bl-pp" data-label="Błotnik przód prawy"></label>
-        <label>Drzwi przód lewe <input inputmode="decimal" data-paint="dr-pl" data-label="Drzwi przód lewe"></label>
-        <label>Drzwi przód prawe <input inputmode="decimal" data-paint="dr-pp" data-label="Drzwi przód prawe"></label>
-        <label>Drzwi tył lewe <input inputmode="decimal" data-paint="dr-tl" data-label="Drzwi tył lewe"></label>
-        <label>Drzwi tył prawe <input inputmode="decimal" data-paint="dr-tp" data-label="Drzwi tył prawe"></label>
-        <label>Próg lewy <input inputmode="decimal" data-paint="pr-l" data-label="Próg lewy"></label>
-        <label>Próg prawy <input inputmode="decimal" data-paint="pr-p" data-label="Próg prawy"></label>
-        <label>Klapa <input inputmode="decimal" data-paint="klapa" data-label="Klapa"></label>
-        <label>Słupek przedni <input inputmode="decimal" data-paint="slupek" data-label="Słupek przedni"></label>
-      </div>
-    </section>
-
-    <section id="pytania">
-      <h2>40 pytań do Marcina</h2>
-      <p class="lede">Czytasz pytanie na głos. Odpowiedź wpisujesz, nagrywasz albo odhaczasz. Podpowiedź jest zwinięta, żeby przy aucie było widać samo pytanie. Wszystko zostaje w tej przeglądarce.</p>
-      <div class="toolbar">
-        <div class="chips">
-          <button type="button" class="chip active" data-cat="all">Wszystkie</button>
-          <button type="button" class="chip" data-cat="formal">Formalne</button>
-          <button type="button" class="chip" data-cat="body">Lakier</button>
-          <button type="button" class="chip" data-cat="engine">Silnik</button>
-          <button type="button" class="chip" data-cat="drive">Skrzynia</button>
-          <button type="button" class="chip" data-cat="cabin">Wnętrze</button>
-        </div>
-        <input id="search" type="search" placeholder="Szukaj w pytaniach" autocomplete="off">
-        <label class="chk"><input type="checkbox" id="only-open"> Tylko jeszcze puste</label>
-      </div>
-      <div id="questions"></div>
     </section>
 
     <section id="decyzja">
@@ -415,7 +858,7 @@
       </article>
       <details>
         <summary>Jak wrzucić to na Netlify</summary>
-        <p>Wejdź na app.netlify.com/drop i przeciągnij cały folder. Builda nie ma. Strona ma znacznik noindex. Otwórz link raz na telefonie przy Wi-Fi, zanim pojedziesz do Poznania — potem działa też bez zasięgu. Mikrofon wymaga adresu https, czyli właśnie Netlify, nie pliku z dysku. Nagrania i checkboxy zostają tylko w przeglądarce, w której je zrobisz.</p>
+        <p>Wejdź na app.netlify.com/drop i przeciągnij cały folder. Builda nie ma. Strona ma znacznik noindex. Otwórz link raz na tablecie przy Wi-Fi, zanim pojedziesz do Poznania — potem działa też bez zasięgu. Mikrofon wymaga adresu https, czyli właśnie Netlify, nie pliku z dysku. Nagrania i checkboxy zostają tylko w przeglądarce, w której je zrobisz.</p>
       </details>
     </section>
   </main>

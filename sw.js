@@ -1,4 +1,4 @@
-const CACHE = "astra-k-v1.2";
+const CACHE = "astra-k-v1.4";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./index.html", "./app.js", "./sw.js"])));
