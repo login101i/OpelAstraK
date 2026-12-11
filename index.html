@@ -494,6 +494,47 @@
     .loop-steps { margin: 10px 0 0; padding-left: 1.2rem; color: var(--muted); }
     .loop-steps li + li { margin-top: 8px; }
     #plan-count { margin-top: 8px; }
+    .nego-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 0 0 12px;
+    }
+    .nego-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .nego-say {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #c2d7f8;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .nego-say strong { color: var(--primary); }
+    .nego-close {
+      background: #fff8f7;
+      border: 1px solid #f28b82;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+      box-shadow: var(--shadow);
+    }
+    .nego-close h3 { margin: 0 0 10px; color: var(--stop); }
+    .nego-ladder {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 0;
+    }
+    @media (min-width: 760px) { .nego-ladder { grid-template-columns: repeat(3, 1fr); } }
+    .nego-ladder div {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .nego-ladder strong { display: block; font-size: 1.25rem; margin-top: 4px; }
     noscript {
       display: block;
       padding: 16px;
@@ -525,7 +566,7 @@
         <span id="top-progress-label"><strong>0</strong> / 40 odpowiedzi · pozostało <strong>40</strong></span>
         <div class="top-right">
           <button type="button" id="dev-toggle" title="Pokaż plan, oględziny i ogłoszenie">dev</button>
-          <span class="version" title="Wersja strony">v 1.5</span>
+          <span class="version" title="Wersja strony">v 1.6</span>
         </div>
       </div>
       <div class="progress" aria-hidden="true"><span id="top-progress-bar"></span></div>
@@ -535,6 +576,7 @@
       <a href="#plan">Plan 90–120 min</a>
       <a href="#miejscu">Na miejscu</a>
       <a href="#oferta">Ogłoszenie</a>
+      <a href="#negocjacje">Negocjacje</a>
       <a href="#decyzja">Decyzja</a>
     </nav>
   </header>
@@ -824,6 +866,105 @@
         <label><input type="checkbox" data-watch data-key="w9" data-label="Jest ze mną druga osoba"> Jedziesz z drugą osobą. Ty słyszysz historię, ona patrzy na auto.</label>
         <label><input type="checkbox" data-watch data-key="w10" data-label="Brak zimnego startu albo mojej stacji kończy temat"> Brak zimnego startu albo Twojej stacji kończy temat. W ogłoszeniu zgoda już jest.</label>
       </div>
+    </section>
+
+    <section id="negocjacje" class="dev-only">
+      <p class="tag">Zbijanie z 32 000 zł</p>
+      <h1>Negocjacje</h1>
+      <p class="lede">Używasz tylko tego, co faktycznie widzisz albo masz z raportu. Odznacz argumenty, które poszły. Kwoty poniżej to propozycja startowa — Twoja twarda granica jest w sekcji Decyzja.</p>
+
+      <div class="nego-ladder">
+        <div>
+          <span class="tag">Start oferty</span>
+          <strong>30 500 zł</strong>
+          <p class="lede" style="margin:6px 0 0">Pierwsza liczba na głos, z gotówką/przelewem.</p>
+        </div>
+        <div>
+          <span class="tag">Kompromis</span>
+          <strong>31 000 zł</strong>
+          <p class="lede" style="margin:6px 0 0">Jeśli „za mało” — środek, nie skok z powrotem do 32k.</p>
+        </div>
+        <div>
+          <span class="tag">Cena wywoławcza</span>
+          <strong>32 000 zł</strong>
+          <p class="lede" style="margin:6px 0 0">Nie dobijaj do tej kwoty „bo ładne”. Zostaw bufor.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:22px">Argumenty do zbicia ceny</h2>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n1" data-label="Olej co 20 tys. km"> Użyte: olej co 20 tys. km</label>
+        <h3>Rzadka wymiana oleju (co 20 tys. km)</h3>
+        <p class="lede">Z ogłoszenia: olej i filtry co 20 tys. km. Dla 1.4 Turbo bezpieczniej 10–15 tys. i Dexos 1 Gen 2.</p>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Silnik 1.4 Turbo wymaga częstszego serwisu. Przy wymianach co 20 tysięcy kilometrów muszę od razu jechać do mechanika na profesjonalne płukanie silnika z nagaru i pełen serwis olejowy. To koszt około 600–800 zł, który muszę wydać w pierwszym tygodniu.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n2" data-label="Błąd TPMS"> Użyte: błąd TPMS</label>
+        <h3>Błąd czujników ciśnienia w oponach (TPMS)</h3>
+        <p class="lede">Tylko jeśli kontrolka albo komunikat faktycznie jest. Nie wymyślaj.</p>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Komputer pokładowy zgłasza błąd czujników ciśnienia. Będę musiał odwiedzić wulkanizatora, żeby to zdiagnozować i na nowo zaprogramować koła wzbudzaczem, a to wydatek rzędu 200–300 zł.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n3" data-label="Stan opon"> Użyte: stan opon</label>
+        <h3>Stan dwóch kompletów opon</h3>
+        <p class="lede">Na miejscu wskaż bieżnik albo rok DOT na boku. Rozmiar 17″ z Dynamic.</p>
+        <label class="field-label" for="nego-opony">Co widać na oponach</label>
+        <textarea id="nego-opony" data-nego-text="opony" rows="2" placeholder=""></textarea>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Opony letnie/zimowe mają już swoje lata i widać na nich ślady zużycia. Nowy komplet w tym rozmiarze (17 cali) to spory wydatek, więc proszę o opuszczenie kilkuset złotych na poczet przyszłej wymiany.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n4" data-label="Uwagi ze stacji"> Użyte: uwagi ze stacji</label>
+        <h3>Drobne mankamenty ze stacji diagnostycznej</h3>
+        <p class="lede">Najsilniejszy argument — po Twojej stacji, nie „na oko” na parkingu.</p>
+        <label class="field-label" for="nego-stacja">Co wskazał diagnosta</label>
+        <textarea id="nego-stacja" data-nego-text="stacja" rows="2" placeholder=""></textarea>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Diagnosta na stacji wskazał, że do wymiany lub poprawy jest… Każda taka rzecz to dodatkowy czas i pieniądze w warsztacie.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n5" data-label="Klima uszczelniana"> Użyte: klima uszczelniana</label>
+        <h3>Klimatyzacja „uszczelniona” w październiku</h3>
+        <p class="lede">W ogłoszeniu: napełniono i uszczelniono układ. To znaczy, że był wyciek.</p>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Skoro układ był uszczelniany, liczę się z tym, że za sezon znów może dojść do nieszczelności albo wymiany elementu. Wolę od razu mieć bufor kilkuset złotych, zamiast wracać do tematu po pierwszej upalnej jeździe.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n6" data-label="181 tys. km i brak dowodu łańcucha/Dexos"> Użyte: przebieg / łańcuch / olej</label>
+        <h3>181 tys. km bez papieru na łańcuch i Dexos 1</h3>
+        <p class="lede">Przy tym przebiegu łańcuch bywa już na granicy. Bez faktur z normą oleju bierzesz ryzyko na siebie.</p>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Przy prawie 182 tysiącach i bez potwierdzenia wymiany łańcucha oraz bez faktur na olej Dexos 1 Gen 2 biorę na siebie ryzyko diagnostyki i ewentualnej naprawy. Dlatego nie mogę wejść w pełną wywoławczą — potrzebuję realnego opustu na start.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n7" data-label="Hasło bez wkładu"> Użyte: „bez wkładu”</label>
+        <h3>Hasło „bez żadnego wkładu finansowego”</h3>
+        <p class="lede">Przy 8-letnim aucie z tym przebiegiem to hasło sprzedażowe. Ty i tak robisz serwis na wejściu.</p>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Rozumiem, że auto jest zadbane, ale przy tym przebiegu i tak robię przegląd wejściowy: olej Dexos, filtry, diagnostyka, ewentualnie zawieszenie. To nie jest zakup bez wkładu — stąd moja oferta poniżej wywoławczej.”</p>
+      </article>
+
+      <article class="nego-card">
+        <label class="chk" style="margin-bottom:10px"><input type="checkbox" data-nego data-key="n8" data-label="Lakier / drobne blacharskie"> Użyte: lakier / blacha</label>
+        <h3>Lakier albo drobne rzeczy z miernika</h3>
+        <p class="lede">Tylko jeśli miernik albo oględziny coś pokazały. Wpisz co.</p>
+        <label class="field-label" for="nego-lakier">Co wyszło z miernika / oględzin</label>
+        <textarea id="nego-lakier" data-nego-text="lakier" rows="2" placeholder=""></textarea>
+        <p class="nego-say"><strong>Co mówisz:</strong> „Na mierniku / przy oględzinach wyszło… To nie dyskwalifikuje auta, ale schodzi z ceny, bo potem i tak będę to poprawiał albo living with it.”</p>
+      </article>
+
+      <article class="nego-close">
+        <h3>Domknięcie rozmowy</h3>
+        <p class="lede">Po wymienieniu punktów <strong>nie pytaj</strong> „Ile Pan opuści?”. Wyciągnij rękę i powiedz konkretną kwotę.</p>
+        <p class="nego-say" style="background:#fff;border-color:#f28b82"><strong>Co mówisz:</strong> „Auto mi się podoba, jestem zdecydowanym kupcem, mam ze sobą gotówkę albo przelew i możemy od razu pisać umowę. Biorąc pod uwagę te koszty na start, proponuję <strong>30 500 zł</strong> i dobijamy targu.”</p>
+        <p class="lede" style="margin-top:12px">Jeśli usłyszysz „za mało” — kompromis <strong>31 000 zł</strong>, nie wracaj sam do 32 000. Jeśli naciskają na pełną wywoławczą bez opustu za realne koszty: podziękuj i odejdź. Jutro często wraca SMS.</p>
+        <p class="lede">Jeśli trzymasz się zasady „najpierw stacja”: ta sama drabinka 30 500 → 31 000 jako oferta <em>po pozytywnym raporcie</em>, bez umowy i bez zadatku na parkingu.</p>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" data-nego data-key="n9" data-label="Powiedziane 30500 / kompromis 31000"> Powiedziane 30 500 / ewentualnie 31 000</label>
+        <label class="field-label" for="nego-wynik" style="margin-top:12px">Wynik rozmowy</label>
+        <textarea id="nego-wynik" data-nego-text="wynik" rows="2" placeholder=""></textarea>
+      </article>
     </section>
 
     <section id="decyzja" class="dev-only">

@@ -274,6 +274,8 @@ function loadState() {
     watches: {},
     spot: {},
     plan: {},
+    nego: {},
+    negoText: {},
     paint: {},
     decision: "",
     decisionNote: "",
@@ -696,6 +698,18 @@ function bindPaint() {
   });
 }
 
+function bindNegoText() {
+  document.querySelectorAll("[data-nego-text]").forEach((input) => {
+    const key = input.dataset.negoText;
+    input.value = state.negoText[key] || "";
+    input.addEventListener("input", () => {
+      state.negoText[key] = input.value;
+      save();
+    });
+    input.addEventListener("focusin", () => keepFieldAboveKeyboard(input));
+  });
+}
+
 function bindDecision() {
   document.querySelectorAll('input[name="decision"]').forEach((radio) => {
     radio.checked = state.decision === radio.value;
@@ -828,6 +842,14 @@ function exportNotes() {
     lines.push((box.checked ? "[x] " : "[ ] ") + box.dataset.label);
   });
   lines.push("");
+  lines.push("Negocjacje");
+  document.querySelectorAll("[data-nego]").forEach((box) => {
+    lines.push((box.checked ? "[x] " : "[ ] ") + box.dataset.label);
+  });
+  document.querySelectorAll("[data-nego-text]").forEach((input) => {
+    if ((input.value || "").trim()) lines.push("- " + input.dataset.negoText + ": " + input.value.trim());
+  });
+  lines.push("");
   lines.push("Pilnowane z poradnika");
   document.querySelectorAll("[data-watch]").forEach((box) => {
     lines.push((box.checked ? "[x] " : "[ ] ") + box.dataset.label);
@@ -951,7 +973,9 @@ function registerSw() {
 bindSimpleChecks("[data-watch]", "watches");
 bindSimpleChecks("[data-spot]", "spot");
 bindSimpleChecks("[data-plan]", "plan");
+bindSimpleChecks("[data-nego]", "nego");
 bindPaint();
+bindNegoText();
 bindDecision();
 renderQuestions();
 setupChrome();
